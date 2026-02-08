@@ -1,0 +1,102 @@
+<?xml version = "1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id ="action_report_intern_task" model="ir.actions.report">
+
+        <field name ="name">Task report(PDF)</field>
+        <field name ="model">intern.task</field>
+        <field name ="report_type">qweb-pdf</field>
+        <field name ="report_name">intern_task_manager.report_intern_task_template</field>
+        <field name ="report_file">intern_task_manager.report_intern_task_template</field>
+        <field name ="print_report_name">'Task - %s' % (object.task_name)</field>
+        <field name ="binding_model_id" ref = "model_intern_task"/>
+        <field name ="binding_type">report</field>
+        
+    </record>
+
+    <template id="report_intern_task_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+
+
+                    <div class="page">
+                        <style>                           
+                            .intern-table td {
+                               background-color: #9ac1e8 !important;
+                               padding: 12px !important;
+                               vertical-align: middle;
+                               border: 1px solid #dee2e6 !important;
+                            }
+                            .intern-label {
+                                background-color: #f8f9fa !important;
+                                font-weight: bold !important;
+                                width: 30%;
+                                color: #495057;
+                            }
+                            .description-box {
+                                border: 1px solid #ddd;
+                                padding: 15px;
+                                background-color: #fcfcfc;
+                                min-height: 100px;
+                                border-radius: 4px;
+                                text-align: justify;
+                                line-height: 1.6;
+                            }  
+                            .header {
+                                text-align: center !important;
+                            }
+                            .header img {
+                                display: block;
+                                margin: 0 auto; 
+                            }                    
+                        </style>
+
+                        <div class="oe_structure"/>
+
+                        <h2 class="text-center"><strong>Task Details</strong></h2>
+                        <br/>
+
+                        <table class="table table-bordered intern-table">
+                            <tr>
+                                <td class="intern-label"><strong>Interner Name:</strong></td>
+                                <td><span t-field="o.assigned_user_id"/></td>
+                            </tr>
+
+                            <tr>
+                                <td class="intern-label"><strong>Task Name:</strong></td>
+                                <td><span t-field="o.task_name"/></td>
+                            </tr>
+
+                            <tr>
+                                <td class="intern-label"><strong>Status:</strong></td>
+                                <td>
+                                    <span t-attf-class="badge #{'bg-success' if o.state == 'done' else 'bg-primary'}" 
+                                        style="padding: 5px 10px; font-size: 14px;">
+                                      <span t-field="o.state"/>
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+                                <td class="intern-label"><strong>Duration:</strong></td>
+                                <td><span t-field="o.duration"/>Days</td>
+
+                            </tr>
+                        
+                        </table>
+                        <br/>
+
+                        <div t-if="o.description">
+                            <h4 style="color: #714B67; border-left: 5px solid #714B67; padding-left: 10px;">Description</h4>
+                            <div class="description-box mt-2">
+                                <div t-field="o.description"/>
+                            </div>
+                        </div>
+                    </div>             
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
